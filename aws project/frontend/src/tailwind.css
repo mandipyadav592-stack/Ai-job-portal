@@ -1,0 +1,4 @@
+/* Simple Tailwind directives for any utilities we still need */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

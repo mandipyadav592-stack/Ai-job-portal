@@ -1,0 +1,61 @@
+# Python virtual environments — never commit these
+.venv/
+venv/
+env/
+backend/env/
+backend/venv/
+backend/.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+.Python
+
+# Database files — use AWS RDS in production
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment files — set real values in Amplify Console
+.env
+.env.local
+.env.production
+# Keep .env.example as a template (it has no secrets)
+!.env.example
+!frontend/.env.example
+
+# Node
+node_modules/
+frontend/node_modules/
+
+# Build output
+dist/
+frontend/dist/
+build/
+
+# Logs
+*.log
+*.err.log
+*.out.log
+
+# Uploads directory (user files) — use S3 in production
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# IDE
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Frontend venv (should never exist but just in case)
+frontend/venv/
+frontend/env/
+frontend/.venv/

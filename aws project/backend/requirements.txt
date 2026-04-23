@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+gunicorn
+sqlalchemy
+pymysql
+cryptography
+python-jose[cryptography]
+pydantic[email]
+python-multipart
+bcrypt
+passlib[bcrypt]
+python-decouple
+alembic
+aiofiles

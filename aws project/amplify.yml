@@ -1,0 +1,25 @@
+version: 1
+applications:
+  - appRoot: frontend
+    frontend:
+      phases:
+        preBuild:
+          commands:
+            - node --version
+            - npm --version
+            - npm ci
+        build:
+          commands:
+            # VITE_API_URL must be set in Amplify Console → App settings → Environment variables
+            # Example: VITE_API_URL=https://your-backend.elasticbeanstalk.com
+            - echo "Building with API URL=${VITE_API_URL}"
+            - npm run build
+            # Copy _redirects for SPA client-side routing (fixes page refresh 404s)
+            - cp public/_redirects dist/_redirects 2>/dev/null || echo "/* /index.html 200" > dist/_redirects
+      artifacts:
+        baseDirectory: dist
+        files:
+          - "**/*"
+      cache:
+        paths:
+          - node_modules/**/*
